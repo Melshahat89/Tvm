@@ -151,14 +151,14 @@ img { max-width: 100%; display: block; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  background: linear-gradient(120deg, var(--navy) 0%, var(--navy-3) 55%, var(--navy-2) 100%);
+  background:
+    linear-gradient(100deg, rgba(9, 32, 48, 0.94) 0%, rgba(10, 46, 69, 0.82) 42%, rgba(10, 46, 69, 0.4) 75%, rgba(10, 46, 69, 0.15) 100%),
+    url('../images/hero-operating-room.png') center/cover no-repeat;
   min-height: 560px;
   display: flex;
   align-items: center;
   overflow: hidden;
 }
-
-.hero-art { position: absolute; right: -40px; top: 50%; transform: translateY(-50%); width: 55%; max-width: 620px; opacity: 0.9; pointer-events: none; }
 
 .hero-slides {
   position: relative;
@@ -500,7 +500,6 @@ img { max-width: 100%; display: block; }
   .product-grid { grid-template-columns: repeat(2, 1fr); }
   .services-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-grid { grid-template-columns: 1fr; }
-  .hero-art { opacity: 0.35; }
 }
 
 @media (max-width: 768px) {
@@ -519,7 +518,7 @@ img { max-width: 100%; display: block; }
   .nav-toggle { display: flex; }
 
   .hero h1 { font-size: 30px; }
-  .hero-art { display: none; }
+  .hero-arrow { display: none; }
 
   .value-cards { grid-template-columns: 1fr; }
   .product-grid { grid-template-columns: 1fr; }
