@@ -1,3 +1,74 @@
+/* ===== Project data (before / during / after imagery per category) ===== */
+const PROJECT_DATA = [
+  { category: 'cladding', label: 'Cladding', title: 'Retail Facade Cladding' },
+  { category: 'cladding', label: 'Cladding', title: 'Showroom ACP Cladding' },
+  { category: 'letters-3d', label: '3D Letters', title: 'Illuminated Storefront Letters' },
+  { category: 'letters-3d', label: '3D Letters', title: 'Corporate Lobby Signage' },
+  { category: 'outdoor', label: 'Outdoor', title: 'Highway Billboard Campaign' },
+  { category: 'outdoor', label: 'Outdoor', title: 'Outdoor Flex Banner Rollout' },
+  { category: 'kiosks', label: 'Kiosks', title: 'Mall Activation Kiosk' },
+  { category: 'wood-stands', label: 'Wood & PVC Stands', title: 'Exhibition Wood Stand' },
+  { category: 'wood-stands', label: 'Wood & PVC Stands', title: 'PVC Finish Product Stand' },
+  { category: 'metal-stands', label: 'Metal Stands', title: 'Ante-Shock Display Stand' },
+  { category: 'metal-stands', label: 'Metal Stands', title: 'Heavy-Duty Metal Stand' },
+  { category: 'road-shows', label: 'Road Shows', title: 'Nationwide Road Show Fleet' },
+  { category: 'activations', label: 'Activations', title: 'Brand Activation Booth' },
+  { category: 'activations', label: 'Activations', title: 'Product Launch Giveaway' },
+];
+
+function projectImg(category, stage) {
+  return `images/projects/${category}-${stage}.svg`;
+}
+
+function renderProjects() {
+  const grid = document.getElementById('project-grid');
+  if (!grid) return;
+  grid.innerHTML = PROJECT_DATA.map((p, i) => `
+    <div class="project-card" data-category="${p.category}">
+      <div class="project-media">
+        <img src="${projectImg(p.category, 'before')}" data-cat="${p.category}" alt="${p.title} - before" id="project-img-${i}">
+      </div>
+      <div class="project-body">
+        <span class="project-category">${p.label}</span>
+        <h3>${p.title}</h3>
+        <div class="stage-tabs" data-target="project-img-${i}" data-cat="${p.category}">
+          <button type="button" class="stage-tab active" data-stage="before">Before</button>
+          <button type="button" class="stage-tab" data-stage="during">During</button>
+          <button type="button" class="stage-tab" data-stage="after">After</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.stage-tabs').forEach(tabs => {
+    const img = document.getElementById(tabs.dataset.target);
+    const cat = tabs.dataset.cat;
+    tabs.querySelectorAll('.stage-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.querySelectorAll('.stage-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        img.src = projectImg(cat, tab.dataset.stage);
+      });
+    });
+  });
+}
+
+function setupProjectFilters() {
+  const filterWrap = document.getElementById('project-filters');
+  if (!filterWrap) return;
+  filterWrap.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    filterWrap.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card => {
+      const match = filter === 'all' || card.dataset.category === filter;
+      card.classList.toggle('is-hidden', !match);
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   /* Footer year */
   const yearEl = document.getElementById('year');
@@ -65,6 +136,65 @@ document.addEventListener('DOMContentLoaded', () => {
     resetTimer();
   }
 
+  /* Stats counter (animate on scroll into view) */
+  const statNums = document.querySelectorAll('.stat-num');
+  if (statNums.length) {
+    const animateCount = (el) => {
+      const target = parseInt(el.dataset.count, 10);
+      const duration = 1400;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        el.textContent = Math.floor(progress * target);
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(step);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(el => observer.observe(el));
+  }
+
+  /* Projects grid + filters */
+  renderProjects();
+  setupProjectFilters();
+
+  /* Testimonials slider */
+  const tCards = document.querySelectorAll('.testimonial-card');
+  const tDotsWrap = document.getElementById('testimonial-dots');
+  let tCurrent = 0;
+  let tTimer;
+  if (tCards.length && tDotsWrap) {
+    tCards.forEach((_, i) => {
+      const dot = document.createElement('span');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToTestimonial(i));
+      tDotsWrap.appendChild(dot);
+    });
+    const tDots = tDotsWrap.querySelectorAll('span');
+
+    function goToTestimonial(index) {
+      tCards[tCurrent].classList.remove('active');
+      tDots[tCurrent].classList.remove('active');
+      tCurrent = (index + tCards.length) % tCards.length;
+      tCards[tCurrent].classList.add('active');
+      tDots[tCurrent].classList.add('active');
+      resetTTimer();
+    }
+    function resetTTimer() {
+      clearInterval(tTimer);
+      tTimer = setInterval(() => goToTestimonial(tCurrent + 1), 5500);
+    }
+    resetTTimer();
+  }
+
   /* Contact form (front-end only demo) */
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
@@ -72,13 +202,63 @@ document.addEventListener('DOMContentLoaded', () => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
-        status.textContent = 'Please fill in all fields before sending.';
+        status.textContent = 'Please fill in all required fields before sending.';
         status.style.color = '#c0392b';
         return;
       }
-      status.textContent = 'Thank you! Your message has been received — we will get back to you shortly.';
-      status.style.color = '#127f96';
+      status.textContent = 'Thank you! Your request has been received — our team will contact you shortly.';
+      status.style.color = '#166478';
       form.reset();
+    });
+  }
+
+  /* Service request modal */
+  const modal = document.getElementById('service-modal');
+  const modalClose = document.getElementById('modal-close');
+  const modalServiceName = document.getElementById('modal-service-name');
+  const modalServiceInput = document.getElementById('modal-service-input');
+  const serviceForm = document.getElementById('service-form');
+  const modalStatus = document.getElementById('modal-form-status');
+
+  function openModal(serviceName) {
+    modalServiceName.textContent = serviceName;
+    modalServiceInput.value = serviceName;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.request-btn').forEach(btn => {
+    btn.addEventListener('click', () => openModal(btn.dataset.service));
+  });
+  modalClose?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('open')) closeModal();
+  });
+
+  if (serviceForm && modalStatus) {
+    serviceForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!serviceForm.checkValidity()) {
+        modalStatus.textContent = 'Please fill in all required fields.';
+        modalStatus.style.color = '#c0392b';
+        return;
+      }
+      modalStatus.textContent = 'Thank you! Your request has been received — our team will contact you shortly.';
+      modalStatus.style.color = '#166478';
+      setTimeout(() => {
+        serviceForm.reset();
+        modalStatus.textContent = '';
+        closeModal();
+      }, 1800);
     });
   }
 });

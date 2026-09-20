@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Road Shows - during">
+  <defs>
+    <linearGradient id="grad-road-shows-during" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#124f5c"/>
+      <stop offset="1" stop-color="#0d3742"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#grad-road-shows-during)"/>
+  
+        <pattern id="pat-road-shows-during" width="26" height="26" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect width="13" height="26" fill="rgba(255,255,255,0.035)"/>
+        </pattern>
+        <rect width="400" height="300" fill="url(#pat-road-shows-during)"/>
+        
+  <rect x="6" y="6" width="388" height="288" fill="none" stroke="#c8a24d" stroke-width="2" opacity="0.8"/>
+  <g transform="translate(100,50) scale(1)" fill="none" stroke="#e9d29f" stroke-width="5" opacity="0.9" >
+    
+        <g stroke-linecap="round" stroke-linejoin="round">
+            <rect x="35" y="75" width="80" height="45" rx="3"/>
+            <path d="M115 90h25l20 20v10h-45z"/>
+            <circle cx="65" cy="130" r="12"/>
+            <circle cx="140" cy="130" r="12"/>
+            <line x1="35" y1="95" x2="115" y2="95"/>
+        </g>
+    
+  </g>
+  <g font-family="Poppins, Arial, sans-serif">
+    <rect x="18" y="18" width="118" height="26" rx="13" fill="#c8a24d"/>
+    <text x="77" y="35" font-size="12" font-weight="700" letter-spacing="1.5" fill="#ffffff" text-anchor="middle">IN PROGRESS</text>
+  </g>
+</svg>

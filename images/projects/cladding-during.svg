@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Cladding - during">
+  <defs>
+    <linearGradient id="grad-cladding-during" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#124f5c"/>
+      <stop offset="1" stop-color="#0d3742"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#grad-cladding-during)"/>
+  
+        <pattern id="pat-cladding-during" width="26" height="26" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect width="13" height="26" fill="rgba(255,255,255,0.035)"/>
+        </pattern>
+        <rect width="400" height="300" fill="url(#pat-cladding-during)"/>
+        
+  <rect x="6" y="6" width="388" height="288" fill="none" stroke="#c8a24d" stroke-width="2" opacity="0.8"/>
+  <g transform="translate(100,50) scale(1)" fill="none" stroke="#e9d29f" stroke-width="5" opacity="0.9" >
+    
+        <g stroke-linecap="round" stroke-linejoin="round">
+            <rect x="40" y="50" width="120" height="100" rx="4"/>
+            <line x1="40" y1="75" x2="160" y2="75"/>
+            <line x1="40" y1="100" x2="160" y2="100"/>
+            <line x1="40" y1="125" x2="160" y2="125"/>
+            <line x1="70" y1="50" x2="70" y2="150"/>
+            <line x1="100" y1="50" x2="100" y2="150"/>
+            <line x1="130" y1="50" x2="130" y2="150"/>
+        </g>
+    
+  </g>
+  <g font-family="Poppins, Arial, sans-serif">
+    <rect x="18" y="18" width="118" height="26" rx="13" fill="#c8a24d"/>
+    <text x="77" y="35" font-size="12" font-weight="700" letter-spacing="1.5" fill="#ffffff" text-anchor="middle">IN PROGRESS</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Letters 3D - before">
+  <defs>
+    <linearGradient id="grad-letters-3d-before" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef2f0"/>
+      <stop offset="1" stop-color="#dfe7e4"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#grad-letters-3d-before)"/>
+  
+        <pattern id="pat-letters-3d-before" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="#c9d3d0" stroke-width="1"/>
+        </pattern>
+        <rect width="400" height="300" fill="url(#pat-letters-3d-before)" opacity="0.6"/>
+        
+  <rect x="6" y="6" width="388" height="288" fill="none" stroke="#c9d3d0" stroke-width="2" opacity="0.8"/>
+  <g transform="translate(100,50) scale(1)" fill="none" stroke="#166478" stroke-width="5" opacity="0.55" stroke-dasharray="6 5">
+    
+        <g stroke-linecap="round" stroke-linejoin="round">
+            <path d="M50 65h30a15 15 0 0 1 0 30h-15a15 15 0 0 1 0 30h-15"/>
+            <path d="M110 65h35v20h-25v10h25v20h-35"/>
+            <path d="M60 65l10 -12M140 65l10 -12M60 125l10 12M145 125l10 12" opacity="0.5"/>
+        </g>
+    
+  </g>
+  <g font-family="Poppins, Arial, sans-serif">
+    <rect x="18" y="18" width="118" height="26" rx="13" fill="#5c6b68"/>
+    <text x="77" y="35" font-size="12" font-weight="700" letter-spacing="1.5" fill="#ffffff" text-anchor="middle">SITE SURVEY</text>
+  </g>
+</svg>

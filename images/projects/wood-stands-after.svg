@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Wood Stands - after">
+  <defs>
+    <linearGradient id="grad-wood-stands-after" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#166478"/>
+      <stop offset="1" stop-color="#0d3742"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#grad-wood-stands-after)"/>
+  
+  <rect x="6" y="6" width="388" height="288" fill="none" stroke="#c8a24d" stroke-width="2" opacity="0.8"/>
+  <g transform="translate(100,50) scale(1)" fill="rgba(233,210,159,0.12)" stroke="#e9d29f" stroke-width="5" opacity="1" >
+    
+        <g stroke-linecap="round" stroke-linejoin="round">
+            <rect x="40" y="95" width="120" height="50" rx="2"/>
+            <line x1="40" y1="115" x2="160" y2="115"/>
+            <path d="M55 95V60a10 10 0 0 1 10 -10h70a10 10 0 0 1 10 10v35"/>
+            <line x1="80" y1="95" x2="80" y2="60"/>
+            <line x1="120" y1="95" x2="120" y2="60"/>
+        </g>
+    
+  </g>
+  <g font-family="Poppins, Arial, sans-serif">
+    <rect x="18" y="18" width="118" height="26" rx="13" fill="#0d3742"/>
+    <text x="77" y="35" font-size="12" font-weight="700" letter-spacing="1.5" fill="#ffffff" text-anchor="middle">COMPLETED</text>
+  </g>
+</svg>
