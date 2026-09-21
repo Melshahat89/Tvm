@@ -69,10 +69,85 @@ function setupProjectFilters() {
   });
 }
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 document.addEventListener('DOMContentLoaded', () => {
   /* Footer year */
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* Scroll progress bar */
+  const progressBar = document.getElementById('scroll-progress-bar');
+  if (progressBar) {
+    const updateProgress = () => {
+      const h = document.documentElement;
+      const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+      progressBar.style.width = `${Math.min(scrolled * 100, 100)}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  /* Custom cursor */
+  if (isFinePointer && !reduceMotion) {
+    const dot = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    if (dot && ring) {
+      let ringX = window.innerWidth / 2, ringY = window.innerHeight / 2;
+      let targetX = ringX, targetY = ringY;
+      window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX; targetY = e.clientY;
+        dot.style.left = `${e.clientX}px`;
+        dot.style.top = `${e.clientY}px`;
+      });
+      const animateRing = () => {
+        ringX += (targetX - ringX) * 0.18;
+        ringY += (targetY - ringY) * 0.18;
+        ring.style.left = `${ringX}px`;
+        ring.style.top = `${ringY}px`;
+        requestAnimationFrame(animateRing);
+      };
+      requestAnimationFrame(animateRing);
+
+      document.querySelectorAll('a, button, .filter-btn, .stage-tab, input, select, textarea').forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('is-active'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('is-active'));
+      });
+    }
+  }
+
+  /* Magnetic buttons */
+  if (isFinePointer && !reduceMotion) {
+    document.querySelectorAll('.magnetic').forEach(el => {
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        el.style.transform = `translate(${x * 0.28}px, ${y * 0.35}px)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+      });
+    });
+  }
+
+  /* Scroll reveal */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-item, .reveal-stagger');
+  if (revealEls.length) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          if (entry.target.classList.contains('reveal-stagger')) {
+            entry.target.querySelectorAll('.reveal-item').forEach(item => item.classList.add('in-view'));
+          }
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+  }
 
   /* Mobile nav toggle */
   const navToggle = document.getElementById('nav-toggle');
