@@ -21,9 +21,8 @@
   --shadow-md: 0 14px 34px rgba(8, 24, 28, 0.14);
   --shadow-lg: 0 30px 70px rgba(8, 24, 28, 0.22);
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --font-display: 'Syne', 'Arial Black', sans-serif;
-  --font-body: 'Manrope', 'Inter', Arial, sans-serif;
-  --font-mono: 'Space Mono', 'Courier New', monospace;
+  --font-display: 'Poppins', Arial, sans-serif;
+  --font-body: 'Inter', Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -55,7 +54,7 @@ button { font-family: inherit; cursor: pointer; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -174,45 +173,6 @@ button { font-family: inherit; cursor: pointer; }
   .reveal, .reveal-item { opacity: 1; transform: none; transition: none; }
 }
 
-/* ===== Marquee ===== */
-.marquee {
-  background: var(--ink);
-  color: var(--gold-300);
-  overflow: hidden;
-  white-space: nowrap;
-  border-bottom: 1px solid rgba(255,255,255,.08);
-}
-.marquee-track {
-  display: inline-flex;
-  align-items: center;
-  gap: 22px;
-  padding: 11px 0;
-  animation: marquee 28s linear infinite;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-.marquee-track span { flex-shrink: 0; }
-.marquee-track i { color: var(--teal-500); font-style: normal; font-size: 9px; }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-dark {
-  background: transparent;
-  border-bottom: none;
-  border-top: 1px solid rgba(255,255,255,.15);
-  border-bottom: 1px solid rgba(255,255,255,.15);
-  color: var(--ink);
-}
-.marquee-dark .marquee-track { font-size: 15px; }
-.marquee-dark .marquee-track i { color: var(--teal-800); }
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
-
 /* ===== Header ===== */
 .site-header {
   position: sticky;
@@ -312,7 +272,7 @@ button { font-family: inherit; cursor: pointer; }
 .hero-inner { position: relative; z-index: 2; max-width: 700px; }
 .eyebrow {
   display: inline-block;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -407,7 +367,7 @@ button { font-family: inherit; cursor: pointer; }
   align-items: center;
   gap: 6px;
   color: rgba(255,255,255,.75);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 11px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -441,7 +401,7 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--gold-300);
   display: inline-block;
 }
-.stat-item p { margin: 8px 0 0; color: rgba(255,255,255,.75); font-family: var(--font-mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+.stat-item p { margin: 8px 0 0; color: rgba(255,255,255,.75); font-family: var(--font-body); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
 
 /* ===== About ===== */
 .about { padding: 110px 0 64px; position: relative; overflow: hidden; }
@@ -525,7 +485,7 @@ button { font-family: inherit; cursor: pointer; }
 .process-step:first-child { border-left: none; padding-left: 0; }
 .process-num {
   display: block;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 700;
   color: var(--gold-600);
@@ -556,7 +516,7 @@ button { font-family: inherit; cursor: pointer; }
   position: absolute;
   top: 18px;
   right: 22px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 700;
   color: var(--gold-500);
@@ -592,7 +552,7 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 30px;
   font-size: 13px;
   font-weight: 700;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   text-transform: uppercase;
   letter-spacing: .5px;
   transition: all .25s ease;
@@ -619,7 +579,7 @@ button { font-family: inherit; cursor: pointer; }
 .project-card:hover .project-media img { transform: scale(1.06); }
 .project-body { padding: 20px 22px 24px; }
 .project-body h3 { font-size: 18px; margin-bottom: 4px; }
-.project-category { color: var(--gold-700); font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.project-category { color: var(--gold-700); font-family: var(--font-body); font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 .stage-tabs { display: flex; gap: 8px; margin-top: 14px; }
 .stage-tab {
   flex: 1;
@@ -627,7 +587,7 @@ button { font-family: inherit; cursor: pointer; }
   border: 1px solid rgba(8,24,28,.12);
   color: var(--teal-800);
   padding: 7px 4px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 11.5px;
   font-weight: 700;
   border-radius: 6px;
@@ -666,7 +626,7 @@ button { font-family: inherit; cursor: pointer; }
 .quote-icon { width: 34px; height: 34px; fill: var(--gold-500); margin: 0 auto 18px; display: block; }
 .testimonial-card p { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: rgba(255,255,255,.94); max-width: 620px; margin: 0 auto 22px; line-height: 1.35; }
 .testimonial-author strong { display: block; color: var(--gold-300); }
-.testimonial-author span { font-family: var(--font-mono); font-size: 12.5px; color: rgba(255,255,255,.6); letter-spacing: .5px; }
+.testimonial-author span { font-family: var(--font-body); font-size: 12.5px; color: rgba(255,255,255,.6); letter-spacing: .5px; }
 .testimonial-dots { display: flex; justify-content: center; gap: 10px; margin-top: 30px; position: relative; z-index: 1; }
 .testimonial-dots span {
   width: 10px; height: 10px;
@@ -679,9 +639,9 @@ button { font-family: inherit; cursor: pointer; }
 /* ===== CTA banner ===== */
 .cta-banner {
   background: linear-gradient(135deg, var(--gold-600), var(--gold-400));
-  padding: 0 0 60px;
+  padding: 60px 0;
 }
-.cta-inner { text-align: center; padding-top: 56px; }
+.cta-inner { text-align: center; }
 .cta-inner h2 { color: var(--ink); margin-bottom: 6px; }
 .cta-inner p { color: rgba(8,24,28,.75); margin-bottom: 22px; }
 .cta-inner .btn-light { background: var(--white); color: var(--teal-800); }
@@ -757,7 +717,7 @@ button { font-family: inherit; cursor: pointer; }
   flex-wrap: wrap;
   gap: 16px;
   padding: 24px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12.5px;
 }
 .social-links { display: flex; gap: 12px; }
